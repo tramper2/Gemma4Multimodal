@@ -12,6 +12,8 @@ wheels/
 *.onnx
 *.bin
 *.litertlm
+*.gguf
+ollama_models/
 
 # macOS
 .DS_Store
