@@ -99,6 +99,33 @@ ollama pull gemma4:e2b-text
 # Ollama가 GPU를 사용하는지 확인
 nvidia-smi
 ```
+
+## 음성 인식 (Whisper)
+
+OpenAI Whisper를 사용하여 음성을 텍스트로 변환합니다. 한국어 인식을 위해 `medium` 모델을 기본으로 사용합니다.
+
+### Whisper 모델 크기별 특징
+
+| 모델 | 크기 | 정확도 | 속도 | 권장 용도 |
+|------|------|--------|------|-----------|
+| `tiny` | ~39MB | 낮음 | 매우 빠름 | 빠른 테스트 |
+| `base` | ~74MB | 보통 | 빠름 | 기본 사용 |
+| `small` | ~244MB | 좋음 | 보통 | 균형형 |
+| `medium` | ~769MB | 아주 좋음 | 느림 | **한국어 권장** |
+| `large` | ~1.5GB | 최고 | 매우 느림 | 최고 정확도 |
+
+### Whisper 모델 변경
+
+```bash
+# 더 작은 모델 (빠르지만 정확도 낮음)
+export WHISPER_MODEL="base"
+
+# 더 큰 모델 (느리지만 정확도 높음)
+export WHISPER_MODEL="large"
+
+./start.sh
+```
+
 ## 성능
 
 | 하드웨어 | 추론 속도 |
