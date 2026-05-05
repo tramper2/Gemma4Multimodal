@@ -23,8 +23,8 @@ import tts
 OLLAMA_HOST = os.environ.get("OLLAMA_HOST", "http://localhost:11434")
 OLLAMA_MODEL = os.environ.get("OLLAMA_MODEL", "gemma4:e2b")
 
-# Whisper configuration
-WHISPER_MODEL_SIZE = os.environ.get("WHISPER_MODEL", "base")  # tiny, base, small, medium, large
+# Whisper configuration (use medium or larger for better Korean)
+WHISPER_MODEL_SIZE = os.environ.get("WHISPER_MODEL", "medium")  # tiny, base, small, medium, large
 
 SYSTEM_PROMPT = (
     "You are a friendly, conversational AI assistant. The user is talking to you "
@@ -62,7 +62,7 @@ def load_models():
 
     # Load Whisper for speech-to-text
     print(f"Loading Whisper model ({WHISPER_MODEL_SIZE})...")
-    whisper_model = whisper.load_model(WISPER_MODEL_SIZE)
+    whisper_model = whisper.load_model(WHISPER_MODEL_SIZE)
     print("Whisper loaded.")
 
     tts_backend = tts.load()
@@ -139,9 +139,9 @@ async def websocket_endpoint(ws: WebSocket):
                         frames = wav_file.getnframes()
                         audio_bytes = wav_file.readframes(frames)
 
-                    # Transcribe with Whisper
+                    # Transcribe with Whisper (Korean language specified)
                     audio_array = np.frombuffer(audio_bytes, dtype=np.int16).astype(np.float32) / 32768.0
-                    result = whisper_model.transcribe(audio_array, fp16=False)
+                    result = whisper_model.transcribe(audio_array, fp16=False, language="ko")
                     user_text = result["text"].strip()
                     print(f"Whisper transcription: {user_text}")
 

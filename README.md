@@ -1,8 +1,10 @@
 # Gemma4Multimodal
 
 온디바이스, 실시간 멀티모달 AI. 기기에서 완전히 로컬로 실행되는 AI와 음성 및 이미지 인식이 가능합니다.
+영어를 공부하고 싶은데 쑥스럽다 로컬에서 실행되기때문에 외부로 유출되지 않습니다
+한국어로 말해도 영어로 답변하기 때문에 자연스럽게 질의응답을 하다가 자신감이 붙으면 영어로 질문과 대답을하도록 유도합니다
 
-이 프로젝트는 [fikrikarim/parlor](https://github.com/fikrikarim/parlor)를 포크하여 Ollama를 사용하도록 재작업했습니다.
+이 프로젝트는 [fikrikarim/parlor](https://github.com/fikrikarim/parlor)에서 영감을 받아 Ollama를 사용하도록 개선했습니다.
 
 ## 변경 사항
 
@@ -74,6 +76,7 @@ uv sync
 |----------|------------------------------|----------------------------------------------------|
 | `OLLAMA_HOST` | `http://localhost:11434` | Ollama 서버 주소                                   |
 | `OLLAMA_MODEL` | `gemma4:e2b`               | 사용할 모델 (`gemma4:e2b` 또는 `gemma4:e2b-text`)   |
+| `WHISPER_MODEL` | `medium`               | Whisper STT 모델 크기 (`tiny`, `base`, `small`, `medium`, `large`) |
 | `PORT`       | `8000`                         | 서버 포트                                           |
 
 ## Ollama 모델
@@ -96,16 +99,6 @@ ollama pull gemma4:e2b-text
 # Ollama가 GPU를 사용하는지 확인
 nvidia-smi
 ```
-
-## HuggingFace 인증
-
-Ollama 모델 다운로드 속도 제한이 있으면 HuggingFace 토큰을 설정하세요:
-
-```bash
-# https://huggingface.co/settings/tokens 에서 토큰 생성
-export HF_TOKEN="your_token_here"
-```
-
 ## 성능
 
 | 하드웨어 | 추론 속도 |
@@ -154,26 +147,6 @@ Ollama를 사용하여 다양한 하드웨어에서 실행 가능:
 # Ollama가 자동으로 CUDA를 감지합니다
 nvidia-smi  # CUDA 13 확인
 
-# 프로젝트 설치
-cd src
-uv sync
-```
-
-### Linux (CPU only)
-
-```bash
-cd src
-uv sync
-```
-
-### macOS (Apple Silicon)
-
-```bash
-# Ollama가 Metal을 자동으로 사용합니다
-cd src
-uv sync
-```
-
 ## Ollama 모델 직접 생성 (선택사항)
 
 직접 GGUF 파일로 모델을 생성하려면:
@@ -202,7 +175,7 @@ export OLLAMA_MODEL="my-gemma4:e2b"
 
 ## 감사의 말
 
-- 원본 프로젝트: [fikrikarim/parlor](https://github.com/fikrikarim/parlor)
+- 영감을 얻은 프로젝트: [fikrikarim/parlor](https://github.com/fikrikarim/parlor)
 - [Gemma 4](https://ai.google.dev/gemma) by Google DeepMind
 - [Ollama](https://ollama.com) for LLM runtime
 - [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) TTS by Hexgrad
@@ -210,4 +183,4 @@ export OLLAMA_MODEL="my-gemma4:e2b"
 
 ## 라이선스
 
-[Apache 2.0](LICENSE)
+MIT
